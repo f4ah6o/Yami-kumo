@@ -53,7 +53,7 @@ jobs:
         run: |
           node scripts/check-npm-release.mjs --artifact
           npm publish ./dist/f12o-yami-kumo-*.tgz --dry-run --ignore-scripts --access public --tag preview --registry https://registry.npmjs.org
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: npm-release
           path: |
@@ -80,7 +80,7 @@ jobs:
           node-version: '24.x'
       - name: Ensure an OIDC-capable npm CLI
         run: npm install --global npm@11.9.0 --ignore-scripts --registry https://registry.npmjs.org
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: npm-release
           path: dist
