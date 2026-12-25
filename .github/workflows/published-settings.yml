@@ -56,7 +56,7 @@ jobs:
           moon test --target native --deny-warn 2>&1 | tee contract.log
       - name: Retain the contract result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: published-settings-${{ matrix.os }}-${{ matrix.release.native }}
           path: |

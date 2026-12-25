@@ -46,7 +46,7 @@ jobs:
           node --test tests/shared-ui/*.test.mjs
       - name: Retain shared UI evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shared-ui-evidence
           path: |
@@ -80,7 +80,7 @@ jobs:
       - name: Pack and verify isolated consumers
         run: pnpm run test:npm
       - name: Upload packed artifact and consumer evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: yami-kumo-npm-preview
           path: |
@@ -149,6 +149,15 @@ jobs:
         with:
           node-version: '24.x'
 
+      - name: Ensure unzip is available for setup-moonbit
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip.exe -ErrorAction SilentlyContinue)) {
+            choco install unzip --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Get-Command unzip.exe -ErrorAction Stop
       - name: Setup MoonBit
         uses: hustcer/setup-moonbit@v1.22
         with:

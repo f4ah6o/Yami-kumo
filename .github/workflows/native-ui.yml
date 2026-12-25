@@ -135,6 +135,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Ensure unzip is available for setup-moonbit
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip.exe -ErrorAction SilentlyContinue)) {
+            choco install unzip --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Get-Command unzip.exe -ErrorAction Stop
       - name: Setup MoonBit
         uses: hustcer/setup-moonbit@v1.22
         with:
